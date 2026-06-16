@@ -1,0 +1,52 @@
+<div class="list-card">
+    <button class ="primary-btn"
+     (click)="loadStudent()">
+     Get Students
+     </button>
+
+
+@if (studentLoaded) {
+    @for(student of studentlist; track student.id; let i = $index)
+{
+    <div class="student-card">
+    <p>Id: {{student.id}}</p>
+    <p>Name: {{student.name}}</p>
+    <p>Marks: {{student.marks}}</p>
+
+    <div class="button-group">
+    <button class = "delete-btn" 
+    (click)="deleteStudent(student.id)"
+    >Delete Student
+    </button>
+    <button class = "update-btn" (click)="selectStudent(student,i)">Update</button>
+    </div>
+
+    </div>
+    
+    <hr>
+}
+}
+
+<div class="search-section">
+    <input type="number" id="search-input" [(ngModel)] = "searchId"/>
+    <button (click)="searchStudent()" id="search-button">Search</button>
+<br>
+</div>
+
+@if(searchedStudent)
+{
+
+    <div class="student-card">
+
+        <h3>Search Result</h3>
+
+        <p>Id: {{searchedStudent.id}}</p>
+        <p>Name: {{searchedStudent.name}}</p>
+        <p>Marks: {{searchedStudent.marks}}</p>
+
+    </div>
+}
+    
+<div>
+
+
